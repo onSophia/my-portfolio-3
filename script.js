@@ -69,27 +69,24 @@ function getCategoryName(cat) {
 }
 
 function filterProducts(cat, el) {
-    // Управление активными ссылками в меню
+
     document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
     if (el) el.classList.add('active');
 
     const grid = document.getElementById('products-grid');
 
-    // ШАГ 1: Добавляем класс скрытия (сетка исчезает)
     grid.classList.add('grid-hidden');
 
-    // ШАГ 2: Ждем 400мс (время анимации в CSS), меняем контент и показываем обратно
     setTimeout(() => {
         renderProducts(cat);
-        scrollToShop(); // Скроллим, пока контент скрыт (так мягче)
+        scrollToShop();
 
-        // Небольшая пауза, чтобы браузер понял, что контент сменился
         requestAnimationFrame(() => {
-            grid.classList.remove('grid-hidden'); // Убираем класс, сетка плавно появляется
+            grid.classList.remove('grid-hidden');
         });
     }, 400);
 
-    // Закрываем мобильное меню, если открыто
+
     const navMenu = document.querySelector('.nav-menu');
     if (navMenu) navMenu.classList.remove('active');
 }
@@ -190,60 +187,57 @@ function closeOrderModal() { document.getElementById('order-modal').classList.re
 
 window.onload = function () { renderProducts(); typeEffect(); };
 
-/* --- ВСТАВИТЬ В КОНЕЦ script.js --- */
 
-// 1. Логика закрытия окон при клике на темный фон
 window.onclick = function (event) {
     const cartModal = document.getElementById('cart-modal');
     const prodModal = document.getElementById('product-modal');
     const orderModal = document.getElementById('order-modal');
 
-    // Если кликнули по фону корзины
+
     if (event.target === cartModal) {
         toggleCart(false);
     }
-    // Если кликнули по фону товара
+
     if (event.target === prodModal) {
         closeProductModal();
     }
-    // Если кликнули по фону оформления заказа
+
     if (event.target === orderModal) {
         closeOrderModal();
     }
 };
 
-// 2. Функция перехода к оформлению (исправленная)
+
 function checkout() {
     if (cart.length === 0) {
         return alert("Ваша корзина пуста! Добавьте товары из будущего.");
     }
 
-    // Получаем итоговую сумму из корзины
+
     const totalAmount = document.getElementById('cart-total').innerText;
 
-    // Проверяем, существует ли элемент для вывода суммы в окне заказа (из прошлого шага)
+
     const orderDisplay = document.getElementById('order-total-display');
     if (orderDisplay) {
         orderDisplay.innerText = totalAmount;
     }
 
-    // Закрываем корзину
+
     toggleCart(false);
 
-    // Открываем окно оформления с небольшой задержкой для плавности
+
     setTimeout(() => {
         document.getElementById('order-modal').classList.add('open');
     }, 100);
 }
 
-// Ждем полной загрузки страницы (всех ресурсов)
+
 window.addEventListener('load', function () {
     const preloader = document.getElementById('future-preloader');
 
-    // Небольшая задержка для красоты, чтобы пользователь успел насладиться анимацией
-    // Если сайт грузится мгновенно. Можно убрать setTimeout, если не нужно.
+
     setTimeout(() => {
         preloader.classList.add('preloader-hidden');
-    }, 800); // 800 миллисекунд задержки
+    }, 800);
 });
 

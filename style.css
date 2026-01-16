@@ -2,7 +2,6 @@
     --primary: #2c3e50;
     --accent: #e74c3c;
     --bg: #f0f2f5;
-    /* Светло-серый фон для эффекта глубины */
     --white: #ffffff;
     --text: #333;
 }
@@ -30,7 +29,7 @@ ul {
     list-style: none;
 }
 
-/* HEADER */
+
 header {
     background: var(--white);
     height: 80px;
@@ -130,7 +129,7 @@ header {
     display: none;
 }
 
-/* HERO */
+
 .hero {
     height: 75vh;
     background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://img1.akspic.ru/crops/4/0/7/7/87704/87704-nebo-gorodskoj_pejzazh-noch-neboskreb-liniya_gorizonta-1920x1080.jpg');
@@ -184,7 +183,7 @@ header {
     width: 100%;
 }
 
-/* КАРТОЧКИ (Тот самый стиль "Глубокая ниша") */
+
 .container {
     max-width: 1200px;
     margin: 0 auto 60px;
@@ -203,33 +202,26 @@ header {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 30px;
-
-    /* Свойства для анимации перехода */
     opacity: 1;
     transform: scale(1) translateY(0);
     filter: blur(0);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    /* Плавная кривая скорости */
+
 }
 
 .grid-hidden {
     opacity: 0;
     transform: scale(0.98) translateY(20px);
-    /* Чуть уменьшается и сдвигается вниз */
     filter: blur(10px);
-    /* Эффект "исчезновения в туман" */
 }
 
 .product-card {
     background: #f0f2f5;
-    /* Цвет фона для слияния */
     border-radius: 0px;
     padding: 12px;
     position: relative;
     cursor: pointer;
     border: 1px solid rgba(0, 0, 0, 0.03);
-
-    /* Эффект глубокой вдавленности */
     box-shadow: inset 8px 8px 16px rgba(0, 0, 0, 0.15), inset -8px -8px 16px rgba(255, 255, 255, 0.9);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -240,7 +232,6 @@ header {
     object-fit: cover;
     border-radius: 2px;
     filter: brightness(0.95);
-    /* Чуть темнее внутри "ямы" */
     transition: transform 0.4s ease;
 }
 
@@ -273,11 +264,9 @@ header {
     color: var(--text);
 }
 
-/* Эффект вылета при наведении */
 .product-card:hover {
     background: white;
     transform: translateY(-15px) scale(1.02);
-    /* Убираем inset, делаем сильную внешнюю тень */
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     z-index: 10;
     border-color: transparent;
@@ -307,7 +296,6 @@ header {
     transform: rotate(90deg);
 }
 
-/* ФУТЕР (ВЕРНУЛ СТИЛИ) */
 .footer {
     background-color: var(--primary);
     color: #ecf0f1;
@@ -398,7 +386,6 @@ header {
     border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* КОРЗИНА И МОДАЛКИ (ВЕРНУЛ КРАСОТУ) */
 .modal-overlay,
 .product-modal-overlay {
     position: fixed;
@@ -416,7 +403,6 @@ header {
     display: flex !important;
 }
 
-/* Сайдбар корзины */
 .modal-overlay {
     justify-content: flex-end;
 }
@@ -503,7 +489,6 @@ header {
     justify-content: space-between;
 }
 
-/* Окно товара */
 .product-modal-overlay {
     justify-content: center;
     align-items: center;
@@ -571,7 +556,6 @@ header {
     padding-top: 20px;
 }
 
-/* Форма заказа */
 .order-modal-width {
     max-width: 500px;
 }
@@ -605,25 +589,20 @@ header {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    /* Прижимаем влево */
     gap: 10px;
-    /* Отступ между галочкой и текстом */
     margin: 15px 0;
     width: 100%;
     cursor: pointer;
 }
 
-/* Стили для самого квадратика */
 .checkbox-wrapper input[type="checkbox"] {
     width: 18px !important;
     height: 18px;
     margin: 0;
     cursor: pointer;
     accent-color: var(--accent);
-    /* Галочка будет красной под цвет сайта */
 }
 
-/* Стили для текста */
 .checkbox-wrapper label {
     font-size: 0.95rem;
     color: #555;
@@ -651,44 +630,30 @@ header {
     top: 15px;
     right: 15px;
     width: 40px;
-    /* Задаем область клика */
     height: 40px;
-    /* Задаем область клика */
     background-color: #fff;
-    /* Белый фон, чтобы не сливался */
     border-radius: 50%;
-    /* Делаем круглым */
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    /* Тень для объема */
     display: flex;
-    /* Центрируем крестик внутри круга */
     align-items: center;
     justify-content: center;
     font-size: 2rem;
-    /* Размер самого символа */
     color: #333;
     cursor: pointer;
-    /* Курсор-рука */
     z-index: 9999;
-    /* Самый важный слой поверх всего */
     transition: all 0.3s ease;
 }
 
 .close-product-modal:hover {
     background-color: var(--accent);
-    /* Красный фон при наведении */
     color: white;
-    /* Белый крестик */
     transform: rotate(90deg);
-    /* Анимация поворота */
     box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
 }
 
-/* --- СТИЛИ ДЛЯ ОКНА ОФОРМЛЕНИЯ --- */
 .order-modal-width {
     max-width: 450px;
     border-top: 5px solid var(--accent);
-    /* Красивая шапка */
 }
 
 .order-summary {
@@ -713,17 +678,12 @@ header {
     color: var(--primary);
 }
 
-/* --- Настройки темы --- */
 :root {
     --neon-cyan: #00ffea;
-    /* Основной цвет будущего (циан) */
     --neon-purple: #ff00ff;
-    /* Второй цвет (маджента) */
     --bg-dark: #050a14;
-    /* Очень темный фон космоса/киберпространства */
 }
 
-/* --- Основной контейнер прелоадера --- */
 #future-preloader {
     position: fixed;
     top: 0;
@@ -732,7 +692,6 @@ header {
     height: 100%;
     background: var(--bg-dark);
     background-image:
-        /* Добавляем легкую цифровую сетку на фон */
         linear-gradient(rgba(0, 255, 234, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 255, 234, 0.03) 1px, transparent 1px);
     background-size: 30px 30px;
@@ -744,7 +703,6 @@ header {
     transition: opacity 0.6s ease-out, visibility 0.6s;
 }
 
-/* Контейнер для колец */
 .loader-container {
     position: relative;
     width: 120px;
@@ -752,7 +710,6 @@ header {
     margin-bottom: 30px;
 }
 
-/* --- Общие стили колец --- */
 .ring {
     position: absolute;
     border-radius: 50%;
@@ -760,21 +717,17 @@ header {
     background: transparent;
 }
 
-/* --- Внешнее кольцо (Циан) --- */
 .ring-1 {
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    /* Делаем обводку прерывистой */
     border-width: 4px;
     border-color: var(--neon-cyan) transparent transparent var(--neon-cyan);
-    /* Добавляем мощное неоновое свечение */
     box-shadow: 0 0 15px var(--neon-cyan), inset 0 0 15px var(--neon-cyan);
     animation: spin-right 2s linear infinite;
 }
 
-/* --- Внутреннее кольцо (Фиолетовое) --- */
 .ring-2 {
     top: 15px;
     left: 15px;
@@ -783,11 +736,9 @@ header {
     border-width: 4px;
     border-color: transparent var(--neon-purple) var(--neon-purple) transparent;
     box-shadow: 0 0 15px var(--neon-purple), inset 0 0 15px var(--neon-purple);
-    /* Вращается в обратную сторону и быстрее */
     animation: spin-left 1.5s linear infinite;
 }
 
-/* --- Центральное ядро --- */
 .core {
     position: absolute;
     top: 50%;
@@ -801,10 +752,8 @@ header {
     animation: pulse 1s ease-in-out infinite alternate;
 }
 
-/* --- Текст загрузки --- */
 .loading-text {
     font-family: 'Courier New', Courier, monospace;
-    /* Моноширинный шрифт как в терминале */
     color: var(--neon-cyan);
     font-size: 16px;
     letter-spacing: 3px;
@@ -812,14 +761,11 @@ header {
     text-shadow: 0 0 10px var(--neon-cyan);
 }
 
-/* Мигающий курсор в конце текста */
 .blink {
     animation: blink-animation 0.8s steps(2, start) infinite;
 }
 
-/* --- Анимации (Ключевые кадры) --- */
 
-/* Вращение по часовой */
 @keyframes spin-right {
     0% {
         transform: rotate(0deg);
@@ -830,7 +776,6 @@ header {
     }
 }
 
-/* Вращение против часовой */
 @keyframes spin-left {
     0% {
         transform: rotate(0deg);
@@ -841,7 +786,6 @@ header {
     }
 }
 
-/* Пульсация ядра */
 @keyframes pulse {
     0% {
         transform: translate(-50%, -50%) scale(0.8);
@@ -854,21 +798,19 @@ header {
     }
 }
 
-/* Мигание курсора */
 @keyframes blink-animation {
     to {
         visibility: hidden;
     }
 }
 
-/* --- Класс для скрытия (добавляется JS) --- */
+
 .preloader-hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-/* МОБИЛЬНАЯ АДАПТАЦИЯ (ИСПРАВЛЕННАЯ) */
 @media (max-width: 768px) {
     .hamburger {
         display: block;
@@ -919,7 +861,6 @@ header {
         font-size: 2rem;
     }
 
-    /* РОВНАЯ СЕТКА 2 ТОВАРА */
     .products-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
@@ -987,7 +928,6 @@ header {
     top: 10px;
     right: 10px;
     font-size: 3rem;
-    /* Сделали крупным */
     color: #bdc3c7;
     cursor: pointer;
     line-height: 1;
