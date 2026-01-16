@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK.FUTURE Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="future-preloader">
+        <div class="loader-container">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="core"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">SK.FUTURE</div>
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li class="nav-link active" onclick="filterProducts('all', this)">Всё</li>
+                    <li class="nav-link" onclick="filterProducts('clothes', this)">Одежда</li>
+                    <li class="nav-link" onclick="filterProducts('eat', this)">Еда</li>
+                    <li class="nav-link" onclick="filterProducts('robot', this)">Роботы</li>
+                    <li class="nav-link" onclick="filterProducts('beauty', this)">Бьюти</li>
+                    <li class="nav-link" onclick="filterProducts('tech', this)">Техника</li>
+                    <li class="nav-link" onclick="filterProducts('rest', this)">Отдых</li>
+                    <li class="nav-link" onclick="filterProducts('future', this)">Будущее</li>
+                </ul>
+                <div class="mobile-close-btn" onclick="toggleMobileMenu()">&times;</div>
+            </nav>
+            <div class="header-icons">
+                <div class="cart-icon-wrap" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <div class="cart-badge" id="cart-count">0</div>
+                </div>
+                <div class="hamburger" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1><span id="typewriter"></span></h1>
+            <p class="store">Магазин несуществующих вещей</p>
+            <button class="btn" onclick="scrollToShop()">Смотреть каталог</button>
+        </div>
+    </section>
+
+    <main class="container" id="shop-section">
+        <h2 class="section-title">Каталог будущего</h2>
+        <div class="products-grid" id="products-grid">
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="footer-logo">SK.FUTURE</div>
+                <p class="footer-text">Мы продаем мечты, будущее и немного магии.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="scrollToShop()">Каталог</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Гарантия</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Харьков, ул. Будущего, 2077</li>
+                    <li><i class="fas fa-envelope"></i> shop@sk-future.com</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Мы в соцсетях</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SK.Future Portfolio. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="cart-modal">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Корзина</h3>
+                <span class="close-cart" onclick="toggleCart()">&times;</span>
+            </div>
+            <div class="cart-items-container" id="cart-items"></div>
+            <div class="cart-footer">
+                <div class="total-row"><span>Итого:</span><span id="cart-total">0 UAH</span></div>
+                <button class="btn full-width" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-modal-overlay" id="product-modal">
+        <div class="product-modal-content">
+            <span class="close-product-modal" onclick="closeProductModal()">&times;</span>
+            <div class="product-modal-body">
+                <div class="modal-img-wrap"><img id="modal-main-img" src="" alt=""></div>
+                <div class="modal-info">
+                    <span class="product-category" id="modal-category"></span>
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-desc"></p>
+                    <div class="modal-bottom">
+                        <span id="modal-price" class="price-tag"></span>
+                        <button class="btn" id="modal-add-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-modal-overlay" id="order-modal">
+        <div class="product-modal-content order-modal-width">
+            <span class="close-product-modal" onclick="closeOrderModal()">&times;</span>
+
+            <h2 class="text-center">Оформление заказа</h2>
+
+            <div class="order-summary">
+                <span>К оплате:</span>
+                <span id="order-total-display">0 UAH</span>
+            </div>
+
+            <form class="order-form" onsubmit="submitOrder(event)">
+                <div class="form-row">
+                    <input type="text" id="order-name" placeholder="Имя" required>
+                    <input type="text" id="order-lastname" placeholder="Фамилия" required>
+                </div>
+                <input type="tel" placeholder="Телефон (+380...)" required>
+                <input type="text" placeholder="Город" required>
+
+                <select id="delivery-method" onchange="toggleDeliveryFields()" required>
+                    <option value="" disabled selected>Выберите способ доставки</option>
+                    <option value="np">Новая Почта</option>
+                    <option value="courier">Курьер SK.Future</option>
+                </select>
+
+                <input type="text" id="input-branch" class="hidden" placeholder="№ Отделения">
+                <input type="text" id="input-address" class="hidden" placeholder="Улица, дом, квартира">
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="call-check">
+                    <label for="call-check" style="font-size: 0.9rem; color: #666;">Не перезванивать мне</label>
+                </div>
+
+                <button type="submit" class="btn full-width">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
